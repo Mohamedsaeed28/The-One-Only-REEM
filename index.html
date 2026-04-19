@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Reem ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #ffd1dc, #ffc0cb, #ffe4ec);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      position: relative;
+      direction: rtl;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.88);
+      padding: 32px 22px;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+      width: min(92vw, 560px);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #d63384;
+      line-height: 1.8;
+      font-size: 30px;
+      margin: 0 0 22px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #7a355c;
+      line-height: 1.9;
+      margin-bottom: 24px;
+    }
+
+    button {
+      padding: 13px 24px;
+      margin: 10px;
+      font-size: 18px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    #yes {
+      background: #22c55e;
+      color: white;
+    }
+
+    #no {
+      background: #ef4444;
+      color: white;
+      position: absolute;
+    }
+
+    .heart {
+      position: fixed;
+      top: -20px;
+      font-size: 24px;
+      animation: fall linear forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.95;
+      }
+    }
+
+    .small {
+      font-size: 13px;
+      color: #9c6b84;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>
+      ريم ❤️<br>
+      من زمان اوووووي وأنا عاوز اعترفلك عن حاجة من قلبي لكن مكنش ينفع لكن دلوقتي فيه فرصه ليا اني اقولك...<br>
+      ينفع تبقي ليا؟ 💖
+    </h1>
+
+    <p>
+      عملت الصفحة دي مخصوص ليكي،<br>
+      عشان الكلام اللي جوايا كبير،<br>
+      ومش عاوز أقوله بطريقة عادية.
+    </p>
+
+    <button id="yes">هبقي ليك مع الوقت 💘</button>
+    <button id="no">اديني فرصه افكر 😅</button>
+
+    <div class="small">اضغطي الصح بس 😌❤️</div>
+  </div>
+
+  <audio id="bgMusic" autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+    const music = document.getElementById('bgMusic');
+
+    function moveNoButton() {
+      noBtn.style.left = Math.random() * 80 + '%';
+      noBtn.style.top = Math.random() * 80 + '%';
+    }
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('click', moveNoButton);
+    noBtn.addEventListener('touchstart', function(e) {
+      e.preventDefault();
+      moveNoButton();
+    }, { passive: false });
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerText = ['❤️','💖','💘','💕','💞'][Math.floor(Math.random() * 5)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6500);
+    }
+
+    setInterval(createHeart, 350);
+
+    yesBtn.onclick = function () {
+      document.body.innerHTML = `
+        <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#ffd1dc,#ffc0cb,#ffe4ec);font-family:Arial,sans-serif;direction:rtl;">
+          <div style="background:rgba(255,255,255,0.9);padding:35px 24px;border-radius:24px;box-shadow:0 12px 30px rgba(0,0,0,0.12);width:min(92vw,560px);">
+            <h1 style="color:#d63384;line-height:1.9;">كده أنا كسبت الدنيا كلها ❤️<br>ووعد مني إني أخليكي مبسوطة على قد ما أقدر ومحتاج وعد منك انك مش هتبعدي في يوم حتي لو  هنستني اكتر واكتر انا استنيت كتير وعلشانك عمري معاكي لكن تعرفي ان انا مش متخيل اننا بنتكلم دلوقتي دي بالنسبالي حاجه كبيره وعاوز احافظ عليها ممكن !! 💖</h1>
+          </div>
+        </div>
+      `;
+      for (let i = 0; i < 40; i++) {
+        setTimeout(createHeart, i * 120);
+      }
+    };
+
+    function tryPlayMusic() {
+      music.play().catch(() => {
+        document.addEventListener('click', () => music.play(), { once: true });
+      });
+    }
+
+    tryPlayMusic();
+  </script>
+</body>
+</html>
